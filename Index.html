@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You</title>
+    <style>
+        body {
+            margin: 0; padding: 0; background-color: #fff0f2;
+            font-family: 'Georgia', serif; display: flex;
+            justify-content: center; align-items: center; min-height: 100vh;
+            overflow: hidden;
+        }
+        .envelope {
+            position: relative; width: 400px; height: 260px;
+            background-color: #b82633; /* Crimson Red Cover */
+            box-shadow: 0 20px 40px rgba(139,0,0,0.25);
+            border-radius: 0 0 8px 8px; transition: transform 0.4s;
+            margin-top: 100px;
+        }
+        .envelope:hover { transform: translateY(-5px); }
+        
+        /* Inside the envelope pocket */
+        .envelope::before {
+            content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+            z-index: 3; border-left: 200px solid transparent; border-right: 200px solid transparent;
+            border-bottom: 130px solid #a61c28; border-radius: 0 0 8px 8px;
+        }
+        .envelope::after {
+            content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+            z-index: 3; border-left: 200px solid #94131e; border-right: 200px solid transparent;
+            border-bottom: 260px solid transparent; opacity: 0.5; border-radius: 0 0 0 8px;
+        }
+        
+        /* Outer flap */
+        .flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 200px solid transparent; border-right: 200px solid transparent;
+            border-top: 140px solid #b82633; /* Matching Red Flap */
+            transform-origin: top;
+            transition: transform 0.5s ease-in-out, z-index 0.3s; z-index: 4;
+        }
+        
+        /* Heart Wax Seal Button */
+        .seal {
+            position: absolute; top: 110px; left: 175px; width: 50px; height: 50px;
+            background-color: #e65c73; /* Beautiful Rose Pink Seal */
+            border-radius: 50%; z-index: 5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex;
+            justify-content: center; align-items: center; color: white; font-size: 24px;
+            transition: opacity 0.3s, transform 0.2s;
+            cursor: pointer;
+            user-select: none;
+        }
+        .seal:hover {
+            transform: scale(1.15);
+            background-color: #ff7088;
+        }
+        
+        /* The Love Letter Card (Totally hidden inside at first) */
+        .letter {
+            position: absolute; top: 20px; left: 20px; width: 360px; height: 220px;
+            background: #fff0f2; /* Soft Romantic Blush Pink Paper */
+            border: 2px solid #f7d0d6;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05); border-radius: 6px;
+            z-index: 2; padding: 25px; box-sizing: border-box;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), height 0.7s;
+            color: #5c131d; /* Deep Burgundy Text Color */
+            overflow: hidden; display: flex; flex-direction: column;
+            opacity: 0;
+        }
+        .letter h1 { font-size: 18px; margin-top: 0; color: #a61c28; }
+        .letter p { font-size: 13px; line-height: 1.6; white-space: pre-line; margin: 0; flex-grow: 1; }
+        .letter .signature { text-align: right; font-style: italic; color: #a61c28; margin-top: 15px;}
+
+        /* Animation State changes triggered via the Heart click */
+        .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope.open .seal { opacity: 0; pointer-events: none; }
+        .envelope.open .letter { transform: translateY(-190px); height: 400px; z-index: 4; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        
+        <!-- Only clicking this heart button will open the letter -->
+        <div class="seal" onclick="openLetter(event)">❤</div>
+        
+        <div class="letter">
+            <h1>Hii Aishwarya Pudiyavalarpu,💐👋</h1>
+            <p>I want to say you this. Aishwarya you looked absolutely stunning yesterday. Not only yesterday,mamul gaane bavuntaav anuko adhi vere vishayam 😅
+
+                idhi neetho chepaali anipichindhi konnnnchem special ga. Nuv veskune dresses neekosame chesaaru emo or neekosam tayaaru chesinave nuv veskuntunaav anattu untundhi 😂.
+
+                Please accept this very official, non-binding compliment.💐😊</p>
+            <div class="signature">
+                Your biggest fan ,<br>[Nithin] 😉
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter(event) {
+            event.stopPropagation(); 
+            document.getElementById('envelope').classList.add('open');
+        }
+    </script>
+</body>
+</html>
